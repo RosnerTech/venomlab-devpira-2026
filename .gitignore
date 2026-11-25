@@ -1,0 +1,56 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+credentials/
+credenciais.txt
+credencial.txt
+
+# SSH keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+*.pub
+
+# Terraform state, plans, and local provider data
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.rc
+.terraformrc
+
+# Ansible local artifacts
+*.retry
+vault-password-file
+host_vars/*/vault.yml
+group_vars/*/vault.yml
+
+# Docker/runtime data, backups, and logs
+**/data/
+**/volumes/
+**/backups/
+*.tar
+*.tar.gz
+*.vma*
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
