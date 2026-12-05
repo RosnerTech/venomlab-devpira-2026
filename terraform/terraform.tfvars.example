@@ -1,0 +1,6 @@
+# Copie como terraform.tfvars e preencha somente localmente; não use estes dados em produção.
+proxmox_endpoint    = "https://PROXMOX:8006/"
+proxmox_api_token   = "USUARIO@REALM!ID=SEGREDO"
+proxmox_insecure    = true
+ssh_public_key      = "ssh-ed25519 CHAVE_PUBLICA"
+rosnertech_password = "SENHA_LOCAL"

@@ -1,0 +1,5 @@
+[venomlab]
+venomlab-devpira ansible_host=192.0.2.60 ansible_user=rosnertech
+
+[venomlab:vars]
+ansible_become=true

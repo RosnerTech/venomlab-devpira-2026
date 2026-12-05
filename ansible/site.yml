@@ -1,0 +1,10 @@
+---
+- name: Configurar e publicar VenomLab DevPira
+  hosts: venomlab
+  become: true
+  vars_files:
+    - group_vars/all.yml
+  roles:
+    - base
+    - docker
+    - venomlab_app

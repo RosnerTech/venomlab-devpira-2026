@@ -1,0 +1,45 @@
+---
+- name: Definir hostname do sistema
+  ansible.builtin.hostname:
+    name: "{{ lab_hostname }}"
+
+- name: Configurar timezone
+  community.general.timezone:
+    name: "{{ lab_timezone }}"
+
+- name: Instalar pacotes base e agente QEMU
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - git
+      - screenfetch
+      - sudo
+      - qemu-guest-agent
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Garantir usuário administrativo no grupo sudo
+  ansible.builtin.user:
+    name: rosnertech
+    groups: sudo
+    append: true
+
+- name: Ativar QEMU Guest Agent
+  ansible.builtin.service:
+    name: qemu-guest-agent
+    enabled: true
+    state: started
+
+- name: Exibir screenfetch ao abrir sessão SSH interativa
+  ansible.builtin.copy:
+    dest: /etc/profile.d/venomlab-screenfetch.sh
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Exibe informações do host em sessões SSH interativas, sem afetar automação.
+      if [ -n "${SSH_CONNECTION:-}" ] && [ -n "${PS1:-}" ] && command -v screenfetch >/dev/null 2>&1; then
+        screenfetch
+      fi

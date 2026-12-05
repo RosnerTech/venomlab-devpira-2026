@@ -1,0 +1,6 @@
+---
+lab_timezone: America/Sao_Paulo
+lab_hostname: venomlab-devpira-2026
+venomlab_remote_path: /opt/docker/venomlab-devpira-2026
+venomlab_web_port: 8080
+venomlab_web_bind_address: 0.0.0.0

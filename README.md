@@ -1,68 +1,43 @@
-# VenomLab DevPira — edição 2026
+# Homelab como ambiente de aprendizado
 
-<p align="center">
-  <img src="img/DEVPIRA10Branco.png" alt="Logo de 10 anos do DevPira" width="220">
-</p>
+Materiais da palestra **“Homelab como ambiente de aprendizado”**, apresentada por Rosner Nascimento no DEVPIRA Festival 2026.
 
-![Linux](https://img.shields.io/badge/Linux-Debian%2013-A81D33?logo=debian&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-Infrastructure%20as%20Code-844FBA?logo=terraform&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-Automation-EE0000?logo=ansible&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-Version%20Control-F05032?logo=git&logoColor=white)
+![DEVPIRA Festival 2026](https://img.shields.io/badge/DEVPIRA_Festival-2026-11161D?style=for-the-badge)
+![Trilha Arquitetura e Infra](https://img.shields.io/badge/Trilha-Arquitetura%20%26%20Infra-52B98D?style=for-the-badge)
+![RosnerTech](https://img.shields.io/badge/Autor-RosnerTech-52B98D?style=for-the-badge)
 
-*Badges representam as tecnologias previstas para a demonstração; a implementação da stack ainda será preparada.*
+A palestra conta como um laboratório doméstico se tornou um ambiente para aprender, experimentar e operar tecnologias no dia a dia.
 
-Repositório **`venomlab-devpira-2016`**, conforme criado no GitLab local. O sufixo `2016` faz parte do slug informado para o projeto; a palestra e o evento são de **2026**.
+## Materiais
 
-Projeto demonstrativo da palestra **“Meu homelab como ambiente de aprendizado: da nuvem à infraestrutura própria”**, apresentada no **DevPira Festival 2026**.
+- [Apresentação](apresentacao/Homelab_Ambiente_de_Aprendizado_DEVPIRA_2026_v7.pptx)
+- [Roteiro de estudo e demonstração prática](docs/Roteiro_de_estudo_Homelab_DEVPIRA_2026_v1.md)
 
-O repositório documentará uma demonstração reproduzível de provisionamento de uma VM com Terraform, configuração com Ansible e publicação de uma aplicação simples em container. A stack será construída e validada antes do evento. Os arquivos de infraestrutura serão incluídos após a revisão e sanitização do ambiente real.
+## Temas da palestra
 
-> **Descrição do projeto:** Demonstração prática de homelab no DevPira Festival 2026: provisionamento de VM com Terraform, configuração com Ansible e deploy de aplicação com Docker Compose.
+- O que é um homelab e como começar com equipamentos disponíveis.
+- Virtualização com Proxmox VE e organização das VMs.
+- Automação de redes com equipamentos Cisco, Palo Alto e Juniper.
+- Stacks com Docker, observabilidade com Zabbix e Grafana, gestão com Portainer e automação residencial com Home Assistant.
+- Segurança, acesso remoto por VPN, disponibilidade e limites de um ambiente doméstico.
+- Demonstração de provisionamento com Terraform e configuração/deploy com Ansible, WSL e Docker Compose.
 
-## Identidade visual
+## Demonstração
 
-O logo oficial de 10 anos do DevPira está em `img/DEVPIRA10Branco.png`; a versão branca está em `img/DEVPIRA10Preto.png`. O logo pessoal RosnerTech será adicionado quando a versão final estiver disponível.
+O material acompanha o fluxo usado na palestra: Terraform provisiona uma VM no Proxmox; Ansible, executado pelo Ubuntu no WSL, configura o Debian e publica a aplicação; Docker Compose inicia o serviço web. A demonstração é voltada ao aprendizado em laboratório.
 
-## O que a demonstração pretende mostrar
+Os arquivos de infraestrutura e configuração local da stack ficam fora do escopo deste repositório. Não publique `.env`, credenciais, chaves privadas, state ou planos Terraform.
 
-1. Provisionar uma VM Linux usando Terraform.
-2. Configurar hostname, usuário, SSH, fuso horário, QEMU Guest Agent, Zabbix Agent 2 e ferramentas básicas com Ansible.
-3. Publicar uma página temática do festival usando Docker Compose.
-4. Validar serviço, logs e persistência.
-5. Explicar branches, commits e práticas seguras de versionamento.
+## Sobre o autor
 
-O escopo final pode ser ajustado conforme o tempo de palco e os ensaios. Não use este repositório como inventário completo do homelab: ele deve conter somente os arquivos necessários para reproduzir a demonstração.
+**Rosner Nascimento — Systems Engineer | Network Automation**
+Criador do RosnerTech, onde compartilha projetos e aprendizados sobre infraestrutura, redes, automação e DevOps.
 
-## Estrutura planejada
+- LinkedIn: [Rosner Pelaes Nascimento](https://www.linkedin.com/in/rosner-pelaes-nascimento/)
+- Blog: [blog.rosnertech.com.br](https://blog.rosnertech.com.br/)
+- YouTube: [@rosnertech](https://youtube.com/@rosnertech)
+- E-mail: [rosner@rosnertech.com.br](mailto:rosner@rosnertech.com.br)
 
-```text
-venomlab-devpira-2026/
-├── img/                 # Logos e imagens autorizadas para publicação
-├── terraform/           # Provisionamento da VM (a preparar)
-├── ansible/             # Configuração da VM (a preparar)
-├── app/                 # Página demonstrativa e Dockerfile (a preparar)
-├── docs/                # Arquitetura, roteiro e validações
-├── .env.example         # Modelo sem credenciais, quando necessário
-├── .gitignore
-└── README.md
-```
+## Licenças e marcas
 
-## Segurança antes de publicar
-
-- Nunca versionar senhas, tokens, chaves privadas, arquivos `.env` reais ou backups.
-- Usar placeholders em exemplos de IP, hostname, domínio e nomes de rede do laboratório.
-- Revisar Terraform state e planos: podem conter dados sensíveis; não os publicar.
-- Não incluir dados ou configurações de clientes.
-- Validar todo `git diff` antes de criar commit e revisar novamente antes do push.
-- Preferir credenciais temporárias ou secrets no ambiente de execução; não gravá-las no código.
-
-## Desenvolvimento local
-
-Os comandos e o fluxo recomendado de branches, commits e publicação estão em [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md). O remoto inicial é o GitLab local; a publicação no GitHub será configurada depois. A pasta de trabalho local pode ter nome diferente do slug remoto.
-
-## Créditos
-
-- **Palestrante e autor:** RosnerTech
-- **Contato:** [rosner@rosnertech.com.br](mailto:rosner@rosnertech.com.br) · [rosner@rosnertech.dev.br](mailto:rosner@rosnertech.dev.br)
-- **Evento:** DevPira Festival 2026
+Os materiais são compartilhados para fins educacionais. Marcas, logotipos e imagens de terceiros permanecem de seus respectivos titulares. Consulte a organização do DEVPIRA Festival antes de reutilizar os recursos visuais oficiais do evento.

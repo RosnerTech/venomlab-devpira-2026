@@ -1,0 +1,7 @@
+---
+- name: Recriar aplicação web
+  community.docker.docker_compose_v2:
+    project_src: "{{ venomlab_remote_path }}"
+    env_files:
+      - .env
+    state: present

@@ -1,0 +1,50 @@
+---
+- name: Criar diretório da aplicação
+  ansible.builtin.file:
+    path: "{{ venomlab_remote_path }}/app"
+    state: directory
+    owner: rosnertech
+    group: rosnertech
+    mode: "0755"
+
+- name: Copiar arquivos da página para a VM
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../app/"
+    dest: "{{ venomlab_remote_path }}/app/"
+    owner: rosnertech
+    group: rosnertech
+    mode: preserve
+  notify: Recriar aplicação web
+
+- name: Copiar Docker Compose para a VM
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../docker-compose.yml"
+    dest: "{{ venomlab_remote_path }}/docker-compose.yml"
+    owner: rosnertech
+    group: rosnertech
+    mode: "0644"
+  notify: Recriar aplicação web
+
+- name: Instalar variáveis não secretas do serviço
+  ansible.builtin.copy:
+    dest: "{{ venomlab_remote_path }}/.env"
+    owner: root
+    group: docker
+    mode: "0640"
+    content: |
+      WEB_BIND_ADDRESS={{ venomlab_web_bind_address }}
+      WEB_PORT={{ venomlab_web_port }}
+  notify: Recriar aplicação web
+
+- name: Garantir execução do site
+  community.docker.docker_compose_v2:
+    project_src: "{{ venomlab_remote_path }}"
+    env_files:
+      - .env
+    state: present
+
+- name: Confirmar resposta HTTP local
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ venomlab_web_port }}/health"
+    return_content: true
+    status_code: 200
